@@ -1,11 +1,12 @@
 # SFXMint
 
-The `sfxmint` MCP server finds free CC0 sound effects for apps, games and videos (https://sfxmint.com). No API key is needed to search; downloading files takes the user's free SFXMint API key (3 sounds a day, the website and the API together).
+The `sfxmint` MCP server provides free CC0 1.0 sound effects, seamless looping BGM, server-side 5-bus video mixing, and optional AI audio generation (https://sfxmint.com). Connect via OAuth 2.1 (`https://sfxmint.com/mcp/oauth`) or API key (`https://sfxmint.com/mcp`).
 
-- One named event (button click, coin pickup, game over): `get_role_sound`.
-- Several events for one app or game: `get_sound_set`.
-- A described sound or a gap: `search_sounds`. When nothing matches every word, it returns the closest sounds and says what is missing; judge them and let the user listen.
-- One sound by id: `get_sound`.
-- Choosing for several events: `create_listen_page` gives the user a page to play the candidates and keep one each; when they are done, `get_picks` returns their picks and notes. If they say "you decide", skip it.
+- One named UI/game event (`button-click`, `coin-pickup`, `game-over`): `get_role_sound`.
+- Multiple events for a whole app or game: `get_sound_set` (38 curated sets) or `batch_search_sounds`.
+- Free-text SFX or gap search: `search_sounds`; seamless looping BGM: `search_music` (17 collections).
+- Auditioning 4+ events: `create_listen_page` gives the user a zero-credit preview page; `get_picks` reads back picks and notes.
+- Video / trailer / Remotion mixing: use `export_video_timeline` (5-Bus Cinema Audio Mixer with `mix_preset`, `bgm:<track_id>` sidechain ducking, optional 5-bus stems, `-14 LUFS` master WAV + DaVinci FCPXML / Premiere XML / Remotion JSON) instead of writing local ffmpeg/scipy mix scripts.
+- Missing cues: fill via `generate_sound`, `generate_sound_pack`, `generate_voice` / `generate_voice_pack`, `generate_ambience`, `generate_music`, `spot_video_sfx`, or `generate_video_audio` (always ask before spending paid AI sounds; never pay silently).
 
-Download the chosen files into the project and keep a `SOUNDS.md` listing each file with its `page_url`, the CC0 license and that the sounds are AI-generated (a game on Steam or itch.io discloses that). The server's own instructions cover download allowances and generating a missing sound.
+Download chosen files into the project and record permanent `page_url` (never signed `g=` links), license, and SHA-256 hashes in `SOUNDS.md`. Full live reference: https://sfxmint.com/api/docs.
