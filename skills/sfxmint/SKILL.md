@@ -5,7 +5,7 @@ description: "Lightweight router skill for SFXMint (CC0 1.0 sound effects, seaml
 
 # SFXMint — audio skill router
 
-SFXMint (`https://sfxmint.com`) provides free CC0 1.0 sound effects and seamless looping BGM (WAV, MP3, OGG, `?trim=1` cuts with measured acoustics/LUFS/SHA-256), zero-AI-cost DSP tools (`layer_sounds`, `derive_variations`, `export_video_timeline` for DaVinci FCPXML / Premiere XML / Remotion JSON + speech-ducked stem WAV), plus optional AI generation for custom SFX, packs, locked character voices, ambience, seamless BGM, and video foley.
+SFXMint (`https://sfxmint.com`) provides free CC0 1.0 sound effects and seamless looping BGM (WAV, MP3, OGG, `?trim=1` cuts with measured acoustics/LUFS/SHA-256), zero-AI-cost DSP tools (`layer_sounds`, `derive_variations`, and `export_video_timeline` — a 5-Bus Cinema Audio Mixer & NLE Timeline Exporter rendering `-14 LUFS` stereo masters + optional 5-bus stems with `mix_preset`, `bgm:<track_id>` sidechain ducking, DaVinci FCPXML / Premiere XML / Remotion JSON), plus optional AI generation for custom SFX, packs, locked character voices, ambience, seamless BGM, and video foley.
 
 ## 1. Live cloud access (auto-sync, never rely on memorized lists)
 
